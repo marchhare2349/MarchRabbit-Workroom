@@ -1,0 +1,17 @@
+name: marchrabbit-course
+services:
+  api:
+    build: ../api
+    ports:
+      - "127.0.0.1:17842:17840"
+    environment:
+      MR_OLLAMA_URL: http://host.docker.internal:17843
+      MR_CPU_ONLY: "1"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:17840/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 3s
+      retries: 3

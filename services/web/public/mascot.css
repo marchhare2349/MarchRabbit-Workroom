@@ -1,0 +1,208 @@
+/* Six 512px cells: welcome, thinking, reading / happy, confused, sleepy. */
+.rabbit-mascot {
+  --rabbit-size: 240px;
+  --rabbit-x: 0%;
+  --rabbit-y: 0%;
+  --rabbit-eye-l-x: 47.3%;
+  --rabbit-eye-l-y: 48.7%;
+  --rabbit-eye-r-x: 69.2%;
+  --rabbit-eye-r-y: 47.2%;
+  --rabbit-eye-rx: 6.8%;
+  --rabbit-eye-ry: 6.4%;
+  position: relative;
+  display: block;
+  width: var(--rabbit-size);
+  max-width: 100%;
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.rabbit-mascot[data-interactive="true"] { cursor: pointer; }
+
+.rabbit-visual {
+  position: absolute;
+  display: block;
+  inset: 4%;
+  transform-origin: 50% 82%;
+  pointer-events: none;
+}
+
+/* The sheet never moves inside its cell. Only complete, clipped wrappers move. */
+.rabbit-sprite {
+  position: absolute;
+  display: block;
+  inset: 0;
+  overflow: hidden;
+  transform-origin: 50% 82%;
+  pointer-events: none;
+}
+
+.rabbit-open,
+.rabbit-blink {
+  position: absolute;
+  display: block;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: 300% 200%;
+  background-position: var(--rabbit-x) var(--rabbit-y);
+  pointer-events: none;
+}
+
+.rabbit-open {
+  background-image: var(--rabbit-open-image, url("./assets/mascot-expressions.png"));
+}
+
+/* The second sheet has a different outer alpha. Overlay only the two eye patches,
+   keeping the original body and background visible throughout every blink. */
+.rabbit-blink {
+  background-image: var(--rabbit-blink-image, url("./assets/mascot-blink.png"));
+  opacity: 0;
+  -webkit-mask-image:
+    radial-gradient(ellipse var(--rabbit-eye-rx) var(--rabbit-eye-ry) at var(--rabbit-eye-l-x) var(--rabbit-eye-l-y), #000 78%, transparent 100%),
+    radial-gradient(ellipse var(--rabbit-eye-rx) var(--rabbit-eye-ry) at var(--rabbit-eye-r-x) var(--rabbit-eye-r-y), #000 78%, transparent 100%);
+  mask-image:
+    radial-gradient(ellipse var(--rabbit-eye-rx) var(--rabbit-eye-ry) at var(--rabbit-eye-l-x) var(--rabbit-eye-l-y), #000 78%, transparent 100%),
+    radial-gradient(ellipse var(--rabbit-eye-rx) var(--rabbit-eye-ry) at var(--rabbit-eye-r-x) var(--rabbit-eye-r-y), #000 78%, transparent 100%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.rabbit-mascot[data-blinking="true"] .rabbit-blink { opacity: 1; }
+
+.rabbit-mascot[data-mood="welcome"] {
+  --rabbit-x: 0%;
+  --rabbit-y: 0%;
+}
+.rabbit-mascot[data-mood="thinking"] {
+  --rabbit-x: 50%;
+  --rabbit-y: 0%;
+  --rabbit-eye-l-x: 44.3%;
+  --rabbit-eye-l-y: 49.5%;
+  --rabbit-eye-r-x: 64.8%;
+  --rabbit-eye-r-y: 43.3%;
+}
+.rabbit-mascot[data-mood="reading"] {
+  --rabbit-x: 100%;
+  --rabbit-y: 0%;
+  --rabbit-eye-l-x: 34%;
+  --rabbit-eye-l-y: 58%;
+  --rabbit-eye-r-x: 54.3%;
+  --rabbit-eye-r-y: 57.6%;
+  --rabbit-eye-rx: 7.4%;
+  --rabbit-eye-ry: 6.7%;
+}
+.rabbit-mascot[data-mood="happy"] {
+  --rabbit-x: 0%;
+  --rabbit-y: 100%;
+}
+.rabbit-mascot[data-mood="confused"] {
+  --rabbit-x: 50%;
+  --rabbit-y: 100%;
+  --rabbit-eye-l-x: 43.8%;
+  --rabbit-eye-l-y: 48.7%;
+  --rabbit-eye-r-x: 64.5%;
+  --rabbit-eye-r-y: 43.6%;
+}
+.rabbit-mascot[data-mood="sleepy"] {
+  --rabbit-x: 100%;
+  --rabbit-y: 100%;
+  --rabbit-eye-l-x: 33.9%;
+  --rabbit-eye-l-y: 51.9%;
+  --rabbit-eye-r-x: 54.8%;
+  --rabbit-eye-r-y: 44.3%;
+}
+
+.rabbit-mascot[data-mood="welcome"] .rabbit-visual { animation: rabbit-welcome 5.8s ease-in-out infinite; }
+.rabbit-mascot[data-mood="thinking"] .rabbit-visual { animation: rabbit-thinking 6.6s ease-in-out infinite; }
+.rabbit-mascot[data-mood="reading"] .rabbit-visual { animation: rabbit-reading 6.2s ease-in-out infinite; }
+.rabbit-mascot[data-mood="happy"] .rabbit-visual { animation: rabbit-breathe 4.8s ease-in-out infinite; }
+.rabbit-mascot[data-mood="confused"] .rabbit-visual { animation: rabbit-breathe 5.6s ease-in-out infinite; }
+.rabbit-mascot[data-mood="sleepy"] .rabbit-visual { animation: rabbit-sleepy 7.5s ease-in-out infinite; }
+
+.rabbit-mascot[data-reaction="welcome"] .rabbit-sprite { animation: rabbit-greet-once 780ms ease-in-out both; }
+.rabbit-mascot[data-reaction="thinking"] .rabbit-sprite { animation: rabbit-tilt-once 850ms ease-in-out both; }
+.rabbit-mascot[data-reaction="reading"] .rabbit-sprite { animation: rabbit-nod-once 820ms ease-in-out both; }
+.rabbit-mascot[data-reaction="happy"] .rabbit-sprite { animation: rabbit-delight-once 760ms cubic-bezier(.22,.72,.3,1) both; }
+.rabbit-mascot[data-reaction="confused"] .rabbit-sprite { animation: rabbit-hesitate-once 720ms ease-in-out both; }
+.rabbit-mascot[data-reaction="sleepy"] .rabbit-sprite { animation: rabbit-drowse-once 1100ms ease-in-out both; }
+
+.rabbit-mascot[data-active="false"] .rabbit-visual,
+.rabbit-mascot[data-active="false"] .rabbit-sprite { animation-play-state: paused; }
+
+.rabbit-mascot[data-motion="off"] .rabbit-visual,
+.rabbit-mascot[data-motion="off"] .rabbit-sprite {
+  animation: none !important;
+  transform: none !important;
+}
+.rabbit-mascot[data-motion="off"] .rabbit-blink { opacity: 0 !important; }
+
+@keyframes rabbit-welcome {
+  0%, 100% { transform: translateY(0) rotate(-.55deg); }
+  40% { transform: translateY(-1.2%) rotate(.65deg) scaleY(1.006); }
+  72% { transform: translateY(-.35%) rotate(.15deg); }
+}
+@keyframes rabbit-thinking {
+  0%, 100% { transform: translateY(0) rotate(-.35deg); }
+  48% { transform: translateY(-.6%) rotate(1.15deg) scaleY(1.006); }
+  72% { transform: translateY(-.3%) rotate(.7deg); }
+}
+@keyframes rabbit-reading {
+  0%, 100% { transform: translateY(0) rotate(.1deg); }
+  42% { transform: translateY(.6%) rotate(.65deg) scaleY(.993); }
+  74% { transform: translateY(-.25%) rotate(-.2deg); }
+}
+@keyframes rabbit-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-.65%) scale(1.005, 1.012); }
+}
+@keyframes rabbit-sleepy {
+  0%, 100% { transform: translateY(.2%) rotate(-.2deg) scale(1); }
+  52% { transform: translateY(-.8%) rotate(.35deg) scale(1.008, 1.022); }
+  78% { transform: translateY(-.2%) rotate(.1deg) scale(1.003, 1.007); }
+}
+@keyframes rabbit-greet-once {
+  0%, 100% { transform: rotate(0) translateY(0); }
+  30% { transform: rotate(-1.6deg) translateY(-1.3%); }
+  62% { transform: rotate(1.2deg) translateY(-.6%); }
+}
+@keyframes rabbit-tilt-once {
+  0%, 100% { transform: rotate(0); }
+  48% { transform: rotate(2.3deg) translateY(-.5%); }
+}
+@keyframes rabbit-nod-once {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  42% { transform: translateY(1.1%) rotate(.5deg) scaleY(.987); }
+}
+@keyframes rabbit-delight-once {
+  0%, 100% { transform: translateY(0) scale(1); }
+  18% { transform: translateY(.7%) scale(1.018, .98); }
+  46% { transform: translateY(-2.8%) rotate(-.7deg) scale(.993, 1.014); }
+  72% { transform: translateY(.25%) scale(1.006, .994); }
+}
+@keyframes rabbit-hesitate-once {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  28% { transform: translateX(-.7%) rotate(-1.3deg); }
+  55% { transform: translateX(.55%) rotate(1deg); }
+  77% { transform: translateX(-.2%) rotate(-.35deg); }
+}
+@keyframes rabbit-drowse-once {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(1%) rotate(1.5deg) scaleY(.99); }
+}
+
+/* Also protect users before JavaScript starts or if the preference changes mid-frame. */
+@media (prefers-reduced-motion: reduce) {
+  .rabbit-mascot .rabbit-visual,
+  .rabbit-mascot .rabbit-sprite { animation: none !important; transform: none !important; }
+  .rabbit-mascot .rabbit-blink { opacity: 0 !important; }
+}
+
+/* Older mask-less engines keep the open illustration instead of flashing a full sheet. */
+@supports not ((mask-image: radial-gradient(black, transparent)) or (-webkit-mask-image: radial-gradient(black, transparent))) {
+  .rabbit-mascot .rabbit-blink { display: none; }
+}

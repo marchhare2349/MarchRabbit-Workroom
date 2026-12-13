@@ -1,0 +1,189 @@
+/* Live workroom. Keep the reference artwork, animation and base visual language. */
+[hidden] { display:none!important }
+:root { --muted:#596e5e }
+body { word-break:keep-all; overflow-wrap:anywhere }
+.entry { min-height:100dvh; display:grid; place-items:center; padding:20px }
+#login { text-align:center; max-width:450px; width:100%; padding:30px 36px;
+  border-radius:26px; background:var(--white); border:1px solid var(--line);
+  box-shadow:0 15px 54px #3149320b }
+.entry-rabbit.rabbit-mascot { --rabbit-size:clamp(125px,23vh,204px); margin:0 auto 10px }
+#login h1 { font-size:clamp(22px,4vw,29px); line-height:1.4; letter-spacing:-1px }
+#login p,#login small { line-height:1.75; color:#546857 }
+#login p { font-size:15px; margin:10px auto 24px; text-wrap:balance }
+#login label { display:block; text-align:left; font-size:14px; font-weight:600 }
+#login input { border:1px solid #bdccba; padding:13px; width:100%; border-radius:12px;
+  margin:8px 0 12px; color:var(--ink); background:#fff; font-size:16px }
+#login button { width:100%; min-height:47px; font-size:16px }
+#login small { display:block; margin-top:20px; font-size:13px }
+#login #authError { color:var(--error); margin:10px 0 }
+#authError:empty { display:none }
+
+.main { margin:0 auto }
+.demo-badge { color:var(--green); font-size:13px; white-space:nowrap }
+.header-actions { gap:12px }
+.header-actions button { white-space:nowrap; font-size:14px }
+.companion-moods[hidden] { display:none }
+.companion-footer>span,.companion-tip p,.blink-button,.message-copy,.message-stamp,
+.document-invite,.mode-note,.composer-bottom>span,.starter-card small,.input-note,
+.document-meta,.dialogue-name,.result-label,.tiny-label,.eyebrow,.nav-caption,.breadcrumb,
+.companion-topline,.message-name,.page-footer,.expression-card small,.playground-toolbar>span {
+  color:#586b54; font-size:13px }
+.chat-welcome>p,.section-intro>p,.starter-card>span:not(.starter-icon),.results-empty,.results-loading,
+.companion-dialogue p,.sidebar-note p,.quiet-button,.source-number { color:#52674e }
+textarea::placeholder,.composer textarea::placeholder { color:#61725e }
+.line-link,.source-actions .quiet-button,.document-actions .quiet-button { font-size:14px; min-height:34px }
+.line-link { color:#375532; text-decoration:underline; text-underline-offset:3px }
+.input-note { margin:0 0 14px; line-height:1.6 }
+.document-actions { margin-bottom:6px }
+.document-panel,.source-review,.result-item,.result-list,.message,.message-content,.work-area { min-width:0 }
+.result-item p,.source-text { white-space:pre-wrap; overflow-wrap:anywhere }
+.result-list,.source-line { scroll-margin-top:20px }
+.document-panel .tiny-label { max-width:55%; text-overflow:ellipsis; white-space:nowrap; overflow:hidden }
+.document-panel textarea { height:clamp(175px,32dvh,375px); min-height:140px }
+.source-actions .button { font-size:14px }
+.results-empty,.results-loading { min-height:clamp(160px,30dvh,345px) }
+.source-line { font-size:15px }
+.message-bubble { font-size:16px; line-height:1.8 }
+.message-stamp { margin-top:8px }
+button { touch-action:manipulation }
+#exit { color:#576851 }
+#chatError { margin-bottom:0 }
+.composer { flex:none; margin-top:8px }
+.composer textarea { display:block }
+.followup { flex:none }
+.messages,.chat-welcome { flex:1 1 0; min-height:0; max-height:none; overflow-y:auto; scrollbar-width:thin }
+.messages { display:flex; flex-direction:column; gap:18px }
+.message { flex:none; margin:0 }
+.message:last-child { padding-bottom:10px }
+.chat-window { min-height:0; flex:1 1 0 }
+body[data-view=chat] .app-shell { height:100dvh; min-height:480px; grid-template-rows:minmax(0,1fr) }
+body[data-view=chat] .main { display:flex; flex-direction:column; height:100%; min-height:0; padding-bottom:12px }
+body[data-view=chat] .workspace-grid { flex:1; min-height:0; grid-template-rows:minmax(0,1fr) }
+body[data-view=chat] .work-area { min-height:0; height:100% }
+#view-chat { height:100%; display:flex; flex-direction:column; min-height:0 }
+body[data-view=chat] .page-footer { display:none }
+#view-chat .mode-note { margin-top:9px; line-height:1.5 }
+body[data-view=chat] .companion { max-height:100%; overflow-y:auto; scrollbar-width:thin; top:0 }
+.chat-welcome { padding:clamp(22px,4dvh,50px) 32px 18px }
+.chat-welcome h2 { margin:12px 0; line-height:1.38 }
+.chat-welcome>p { line-height:1.75 }
+.starter-grid { margin-top:clamp(14px,2.8dvh,32px) }
+.document-invite { margin-top:16px }
+@media (min-width:761px) and (max-height:810px) {
+  .main { padding-top:17px }
+  .page-header { margin-bottom:14px }
+  .chat-welcome { padding:19px 25px 10px }
+  .chat-welcome h2 { margin:7px 0; font-size:29px; line-height:1.32 }
+  .chat-welcome>p { line-height:1.55; font-size:15px }
+  .starter-grid { margin-top:15px; gap:10px }
+  .starter-card { padding:12px 14px }
+  .starter-card .starter-icon { width:29px; height:29px; margin-bottom:7px }
+  .starter-card strong { margin-bottom:4px }
+  .starter-card small { margin-top:5px }
+  .document-invite { margin-top:10px }
+  .composer { margin:5px 18px 15px; padding:9px 13px }
+  .composer-bottom { margin-top:2px }
+  .mascot-stage { height:215px }
+  .pet-rabbit { height:210px; width:210px }
+  .mascot-stage:before { top:11px }
+  .section-intro h2 { font-size:25px; margin:6px 0 }
+  .section-intro h2 br { display:none }
+  .section-intro h2 span:before { content:' ' }
+  .section-intro { padding:0 0 10px }
+  .document-panel textarea { height:28dvh }
+}
+@media(max-width:980px) {
+  body[data-view=chat] .app-shell { grid-template-rows:auto minmax(0,1fr) }
+  .sidebar { padding:10px 15px }
+  .main { padding:14px 17px 12px }
+  .page-header { margin-bottom:13px }
+  .chat-welcome { padding:16px 18px 10px }
+  .starter-grid { gap:8px }
+  .chat-welcome h2 { font-size:27px }
+  .starter-card small { display:none }
+  .companion-tip { display:none }
+}
+@media(max-width:760px) {
+  #login { padding:22px 20px }
+  .sidebar { gap:8px; padding:9px 12px }
+  .brand strong { font-size:19px }
+  .brand-art { width:26px; height:29px }
+  .nav-item { font-size:14px; padding:9px 3px; gap:5px }
+  .main { padding:10px 12px max(9px,env(safe-area-inset-bottom)) }
+  .page-header { margin-bottom:10px; gap:5px }
+  .page-header h1 { font-size:18px }
+  .breadcrumb { display:none }
+  .header-actions { gap:7px }
+  .header-actions button { font-size:13px; padding:6px 2px }
+  .demo-badge { font-size:12px; padding:3px 5px }
+  .workspace-grid { gap:10px }
+  .companion { flex:none; min-height:0; grid-template-columns:86px minmax(0,1fr);
+    padding:7px 11px; column-gap:12px; align-items:center }
+  .companion-topline { min-height:20px }
+  .mascot-stage { height:98px }
+  .pet-rabbit { height:98px; width:98px }
+  .mascot-stage:before { width:78px;height:78px;left:calc(50% - 39px);top:14px }
+  .companion-dialogue { min-height:0; margin:2px 0; padding:6px 9px }
+  .companion-dialogue p { min-height:0; line-height:1.5; font-size:14px; white-space:normal }
+  .companion-footer { margin:1px 0 0 }
+  .companion-footer>span,.blink-button { font-size:12px }
+  .companion-footer>span { line-height:1.35 }
+  .companion-moods { display:none }
+  body[data-view=chat] .work-area { flex:1 1 0; height:auto }
+  .chat-welcome { padding:16px 15px 5px }
+  .chat-welcome .eyebrow { display:none }
+  .chat-welcome h2 { margin:0 0 6px; font-size:24px; letter-spacing:-1px }
+  .chat-welcome>p { font-size:14px; line-height:1.55 }
+  .desktop-break { display:none }
+  .starter-grid { margin-top:14px }
+  .starter-card { padding:10px }
+  .starter-card .starter-icon { width:28px; height:28px; margin:0 0 5px }
+  .starter-card strong { font-size:14px; margin-bottom:4px }
+  .starter-card>span:not(.starter-icon) { font-size:13px }
+  .document-invite { margin:9px auto 0; font-size:13px }
+  .composer { margin:4px 10px 10px; padding:9px 10px }
+  .composer textarea { min-height:0; height:43px; line-height:1.35 }
+  .composer-bottom { margin:3px 0 0 }
+  .keyboard-tip { display:none }
+  .messages { padding:14px 12px 8px }
+  #view-chat .mode-note { font-size:12px; margin:6px 0 0 }
+  .followup button { font-size:13px }
+  .section-intro { padding:2px 2px 10px }
+  .section-intro .eyebrow { display:none }
+  .section-intro h2 { margin:0 0 5px; font-size:22px; line-height:1.35 }
+  .section-intro>p { line-height:1.55 }
+  .document-panel { padding:13px }
+  .document-panel textarea { height:clamp(135px,20dvh,225px); min-height:120px }
+  .document-actions { gap:10px }
+  .expression-card small { font-size:12px }
+  .expression-card strong { font-size:14px }
+  .playground-toolbar { flex-wrap:wrap }
+  .input-note { margin-bottom:9px; font-size:13px }
+  .source-review { padding:12px }
+  .source-review .tiny-label { font-size:12px }
+  .page-footer { font-size:11px }
+  body.keyboard[data-view=chat] .app-shell { height:var(--typing-height,100dvh); min-height:0 }
+  body.keyboard .companion,body.keyboard .page-header,body.keyboard .sidebar,
+  body.keyboard .mode-note { display:none }
+  body.keyboard .main { grid-row:2; padding-top:4px }
+}
+@media (max-width:760px) and (max-height:740px) {
+  .sidebar .brand,.companion-footer,.chat-welcome>p,.starter-card .starter-icon { display:none }
+  .companion { grid-template-columns:70px minmax(0,1fr) }
+  .mascot-stage,.pet-rabbit { height:76px }
+  .pet-rabbit { width:76px }
+  .chat-welcome h2 { font-size:21px }
+  .chat-welcome h2 br { display:none }
+  .chat-welcome h2 span:before { content:' ' }
+}
+@media(max-width:380px) {
+  .nav-item { font-size:13px }
+  .nav-item .icon,.demo-badge { display:none }
+  .companion-footer>span { font-size:11px }
+  .section-intro h2 { font-size:20px }
+}
+@media(max-height:590px) {
+  .sidebar-note,.companion-tip { display:none }
+  .sidebar { overflow-y:auto }
+}
+

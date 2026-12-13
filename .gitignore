@@ -1,0 +1,9 @@
+.env
+.env.*
+node_modules/
+app-data/
+models/
+runtime/
+cache/
+*.log
+접속안내.txt
